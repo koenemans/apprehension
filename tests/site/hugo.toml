@@ -1,0 +1,41 @@
+baseURL = 'https://example.org/blog/'
+title = 'Testsite'
+theme = 'apprehension'
+defaultContentLanguage = 'nl'
+copyright = '© 2026 Test'
+
+[languages.nl]
+  locale = 'nl-NL'
+  label = 'Nederlands'
+  weight = 1
+[languages.en]
+  title = 'Test site'
+  locale = 'en-US'
+  label = 'English'
+  weight = 2
+  contentDir = 'content-en'
+
+[pagination]
+  pagerSize = 2
+
+[params]
+  recentPosts = 2
+
+[[menus.main]]
+  name = 'Berichten'
+  pageRef = '/posts'
+  identifier = 'posts'
+[[menus.main]]
+  name = 'Lange titel'
+  pageRef = '/posts/lange-titel'
+  parent = 'posts'
+[[menus.footer]]
+  name = 'Overzicht'
+  pageRef = '/overzicht'
+
+[markup.goldmark.parser]
+  wrapStandAloneImageWithinParagraph = false
+[markup.goldmark.extensions]
+  taskList = false
+[markup.goldmark.extensions.footnote]
+  backlinkHTML = 'Terug naar de tekst'

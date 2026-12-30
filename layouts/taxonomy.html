@@ -1,0 +1,11 @@
+{{ define "main" }}
+  <h1>{{ partial "title.html" . }}</h1>
+  {{ .Content }}
+  {{ with .Data.Terms.Alphabetical }}
+    <ul>
+      {{ range . }}
+        <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a> ({{ T "posts_count" .Count }})</li>
+      {{ end }}
+    </ul>
+  {{ end }}
+{{ end }}

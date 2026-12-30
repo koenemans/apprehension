@@ -1,0 +1,18 @@
+{{ define "main" }}
+  <h1>{{ partial "title.html" . }}</h1>
+  {{ .Content }}
+  {{ $posts := where site.RegularPages "Section" "in" site.MainSections }}
+  {{ with $posts | first site.Params.recentPosts }}
+    <section aria-labelledby="recent-posts">
+      <h2 id="recent-posts">{{ T "recent_posts" }}</h2>
+      {{ partial "post-list.html" (dict "pages" . "level" 3) }}
+      {{ if gt (len $posts) (len .) }}
+        {{ range site.MainSections }}
+          {{ with site.GetPage . }}
+            <p><a href="{{ .RelPermalink }}">{{ T "all_in_section" (dict "Section" .LinkTitle) }}</a></p>
+          {{ end }}
+        {{ end }}
+      {{ end }}
+    </section>
+  {{ end }}
+{{ end }}

@@ -1,0 +1,9 @@
+{{- with .Translations -}}
+  <nav aria-label="{{ T "languages" }}">
+    <ul>
+      {{- range . }}
+        <li><a href="{{ .RelPermalink }}" lang="{{ .Language.Locale }}" hreflang="{{ .Language.Locale }}">{{ or .Language.Label .Language.Name }}</a></li>
+      {{- end }}
+    </ul>
+  </nav>
+{{- end -}}

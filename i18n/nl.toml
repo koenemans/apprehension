@@ -1,0 +1,22 @@
+skip_to_content = 'Naar de inhoud'
+menu_main = 'Hoofdmenu'
+menu_footer = 'Voettekst'
+languages = 'Talen'
+rss_feed = 'RSS-feed'
+published_on = 'Gepubliceerd op'
+updated_on = 'Bijgewerkt op'
+table_of_contents = 'Inhoudsopgave'
+recent_posts = 'Recente berichten'
+all_in_section = 'Meer in {{ .Section }}'
+pagination = "Pagina's"
+previous_page = 'Vorige pagina'
+next_page = 'Volgende pagina'
+page_number = 'Pagina {{ .Page }}'
+page_of = 'pagina {{ .Page }} van {{ .Total }}'
+not_found_title = 'Pagina niet gevonden'
+not_found_text = 'Deze pagina bestaat niet of is verplaatst.'
+back_to_home = 'Naar de homepage'
+
+[posts_count]
+one = '1 bericht'
+other = '{{ .Count }} berichten'

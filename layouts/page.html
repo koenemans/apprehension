@@ -1,0 +1,11 @@
+{{ define "main" }}
+  <article>
+    <header>
+      <h1>{{ partial "title.html" . }}</h1>
+      {{ partial "post-meta.html" . }}
+    </header>
+    {{ partial "toc.html" . }}
+    {{ .Content }}
+    {{ with partial "post-terms.html" . }}<footer>{{ . }}</footer>{{ end }}
+  </article>
+{{ end }}

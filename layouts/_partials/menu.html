@@ -1,0 +1,22 @@
+{{- /* Verwacht: page, menu (naam) en label. */ -}}
+{{- $page := .page -}}
+{{- $label := .label -}}
+{{- with index site.Menus .menu -}}
+  <nav aria-label="{{ $label }}">
+    {{ partial "inline/menu-list.html" (dict "page" $page "entries" .) }}
+  </nav>
+{{- end -}}
+
+{{- define "_partials/inline/menu-list.html" -}}
+  {{- $page := .page -}}
+  <ul>
+    {{- range .entries }}
+      <li>
+        <a href="{{ .URL }}"{{ if $page.IsMenuCurrent .Menu . }} aria-current="page"{{ else if $page.HasMenuCurrent .Menu . }} aria-current="true"{{ end }}>{{ .Name }}</a>
+        {{- with .Children }}
+          {{ partial "inline/menu-list.html" (dict "page" $page "entries" .) }}
+        {{- end }}
+      </li>
+    {{- end }}
+  </ul>
+{{- end -}}

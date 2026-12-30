@@ -1,0 +1,25 @@
+{{- if and (.Param "toc") .Fragments.Headings -}}
+  <nav aria-labelledby="page-toc">
+    <h2 id="page-toc">{{ T "table_of_contents" }}</h2>
+    {{ partial "inline/toc-list.html" .Fragments.Headings }}
+  </nav>
+{{- end -}}
+
+{{- define "_partials/inline/toc-list.html" -}}
+  {{- /* Hugo vult ontbrekende niveaus aan met een lege kop. Sla die over, maar niet de koppen eronder. */ -}}
+  {{- $named := where . "ID" "ne" "" -}}
+  {{- if $named -}}
+    <ul>
+      {{- range $named }}
+        <li>
+          <a href="#{{ .ID }}">{{ .Title | plainify | htmlUnescape }}</a>
+          {{- with .Headings }}
+            {{ partial "inline/toc-list.html" . }}
+          {{- end }}
+        </li>
+      {{- end }}
+    </ul>
+  {{- else -}}
+    {{- range . }}{{ with .Headings }}{{ partial "inline/toc-list.html" . }}{{ end }}{{ end -}}
+  {{- end -}}
+{{- end -}}

@@ -1,0 +1,35 @@
+{{- /*
+  Zonder CSS bepaalt `sizes` de breedte. De afbeelding wordt nooit breder dan
+  het venster min 6rem, de standaardmarges van body en figure. Geef daarom geen
+  width of height mee, want die gaan voor op `sizes`.
+*/ -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $src := $u.String -}}
+{{- $srcset := slice -}}
+{{- $sizes := "" -}}
+{{- if and (not $u.IsAbs) (not (strings.HasPrefix .Destination "//")) -}}
+  {{- $path := strings.TrimPrefix "./" $u.Path -}}
+  {{- with or (.PageInner.Resources.Get $path) (resources.Get $path) -}}
+    {{- $src = .RelPermalink -}}
+    {{- if and (reflect.IsImageResourceProcessable .) (ne .MediaType.SubType "gif") -}}
+      {{- $image := . -}}
+      {{- range slice 320 640 960 1280 -}}
+        {{- if lt . $image.Width -}}
+          {{- $srcset = $srcset | append (printf "%s %dw" ($image.Resize (printf "%dx" .)).RelPermalink .) -}}
+        {{- end -}}
+      {{- end -}}
+      {{- $srcset = $srcset | append (printf "%s %dw" .RelPermalink .Width) -}}
+      {{- $sizes = printf "min(%dpx, calc(100vw - 6rem))" (math.Min .Width 1280 | int) -}}
+    {{- end -}}
+  {{- end -}}
+{{- else if ne $u.Scheme "javascript" "vbscript" "file" "data" -}}
+  {{- $src = $src | safeURL -}}
+{{- end -}}
+{{- $caption := and .IsBlock .Title -}}
+{{- if $caption }}<figure>{{ else if .IsBlock }}<p>{{ end -}}
+<img src="{{ $src }}"
+  {{- with $srcset }} srcset="{{ delimit . ", " }}" sizes="{{ $sizes }}"{{ end }} alt="{{ .PlainText }}"
+  {{- if and .Title (not .IsBlock) }} title="{{ .Title }}"{{ end -}}
+>
+{{- if $caption }}<figcaption>{{ .Title }}</figcaption></figure>{{ else if .IsBlock }}</p>{{ end -}}
+{{- /**/ -}}

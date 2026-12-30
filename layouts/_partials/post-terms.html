@@ -1,0 +1,15 @@
+{{- /* Per taxonomie een benoemde lijst met termen. */ -}}
+{{- $page := . -}}
+{{- range $name, $_ := site.Taxonomies -}}
+  {{- with $page.GetTerms $name -}}
+    {{- $terms := . -}}
+    {{- with site.GetPage $name }}
+      <p>{{ .LinkTitle }}:</p>
+    {{- end }}
+    <ul>
+      {{- range $terms }}
+        <li><a href="{{ .RelPermalink }}" rel="tag">{{ .LinkTitle }}</a></li>
+      {{- end }}
+    </ul>
+  {{- end -}}
+{{- end -}}

@@ -1,0 +1,9 @@
+{{- /* Verwacht: pages en level (kopniveau van de titels). */ -}}
+{{- $level := .level -}}
+{{- range .pages }}
+  <article>
+    <h{{ $level }}><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h{{ $level }}>
+    {{ partial "post-meta.html" . }}
+    {{ with or .Description (.Summary | plainify | htmlUnescape) }}<p>{{ . }}</p>{{ end }}
+  </article>
+{{- end -}}

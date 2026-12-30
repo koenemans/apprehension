@@ -1,0 +1,32 @@
+baseURL = 'https://example.org/'
+title = 'Voorbeeldblog'
+locale = 'nl-NL'
+defaultContentLanguage = 'nl'
+theme = 'apprehension'
+
+[taxonomies]
+  tag = 'tags'
+
+[[menus.main]]
+  name = 'Berichten'
+  pageRef = '/posts'
+  weight = 10
+
+[[menus.main]]
+  name = 'Tags'
+  pageRef = '/tags'
+  weight = 20
+
+# Hugo neemt deze instellingen niet over uit het theme.
+[markup.goldmark.parser]
+  wrapStandAloneImageWithinParagraph = false
+
+[markup.goldmark.extensions]
+  taskList = false
+
+[markup.goldmark.extensions.footnote]
+  backlinkHTML = 'Terug naar de tekst'
+
+[[menus.footer]]
+  name = 'Paginaoverzicht'
+  pageRef = '/overzicht'

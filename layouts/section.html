@@ -1,0 +1,8 @@
+{{ define "main" }}
+  <h1>{{ partial "title.html" . }}</h1>
+  {{ .Content }}
+  {{ with partial "pager.html" . }}
+    {{ partial "post-list.html" (dict "pages" .Pages "level" 2) }}
+    {{ partial "pagination.html" . }}
+  {{ end }}
+{{ end }}

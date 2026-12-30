@@ -1,0 +1,17 @@
+{{- /* Verwacht: een pager. */ -}}
+{{- if gt .TotalPages 1 -}}
+  {{- $current := .PageNumber -}}
+  <nav aria-label="{{ T "pagination" }}">
+    <ul>
+      {{- with .Prev }}
+        <li><a href="{{ .URL }}" rel="prev">{{ T "previous_page" }}</a></li>
+      {{- end }}
+      {{- range .Pagers }}
+        <li><a href="{{ .URL }}"{{ if eq .PageNumber $current }} aria-current="page"{{ end }}>{{ T "page_number" (dict "Page" .PageNumber) }}</a></li>
+      {{- end }}
+      {{- with .Next }}
+        <li><a href="{{ .URL }}" rel="next">{{ T "next_page" }}</a></li>
+      {{- end }}
+    </ul>
+  </nav>
+{{- end -}}

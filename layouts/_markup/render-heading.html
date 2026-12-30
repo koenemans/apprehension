@@ -1,0 +1,18 @@
+{{- /* De paginatitel is de h1. Meld een tweede h1 en overgeslagen niveaus. */ -}}
+{{- $previous := 1 -}}
+{{- if gt .Ordinal 0 -}}
+  {{- $previous = .PageInner.Store.Get "apprehension-heading-level" | default 1 -}}
+{{- end -}}
+{{- if eq .Level 1 -}}
+  {{- warnf "Kop \"%s\" heeft niveau 1, maar de paginatitel is al de h1. Begin met niveau 2: %s" .PlainText .Position -}}
+{{- else if gt .Level (add $previous 1) -}}
+  {{- warnf "Kop \"%s\" springt van niveau %d naar %d: %s" .PlainText $previous .Level .Position -}}
+{{- end -}}
+{{- .PageInner.Store.Set "apprehension-heading-level" .Level -}}
+<h{{ .Level }} id="{{ .Anchor }}"
+  {{- range $key, $value := .Attributes -}}
+    {{- if and $value (not (in (slice "id" "style") $key)) -}}
+      {{- printf " %s=%q" $key ($value | transform.HTMLEscape) | safeHTMLAttr -}}
+    {{- end -}}
+  {{- end -}}
+>{{ .Text }}</h{{ .Level }}>

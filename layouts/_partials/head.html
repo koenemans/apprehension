@@ -1,0 +1,18 @@
+{{- $title := partial "title.html" . -}}
+{{- $url := .Permalink -}}
+{{- with partial "pager.html" . -}}
+  {{- if gt .PageNumber 1 -}}
+    {{- $title = printf "%s, %s" $title (T "page_of" (dict "Page" .PageNumber "Total" .TotalPages)) -}}
+    {{- $url = .URL | absURL -}}
+  {{- end -}}
+{{- end -}}
+{{- if ne $title site.Title -}}
+  {{- $title = printf "%s | %s" $title site.Title -}}
+{{- end -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ $title }}</title>
+{{ with or .Description (and .IsHome site.Params.description) }}<meta name="description" content="{{ . }}">{{ end }}
+{{ if ne .Kind "404" }}<link rel="canonical" href="{{ $url }}">{{ end }}
+{{ range .Translations }}<link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">{{ end }}
+{{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ $title }}">{{ end }}
