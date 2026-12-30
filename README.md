@@ -2,6 +2,8 @@
 
 Een Hugo-theme voor een persoonlijke blog dat alleen semantische HTML levert. Er is geen CSS en geen JavaScript: de browser en de lezer bepalen hoe de pagina eruitziet. Het theme is gebouwd met WCAG 2.2 niveau AA als doel.
 
+Bekijk de [voorbeeldsite](https://koenemans.github.io/apprehension/).
+
 Nodig: [Hugo](https://gohugo.io/installation/) 0.160 of nieuwer.
 
 ## Installeren
@@ -73,6 +75,8 @@ VNU_JAR=/pad/naar/vnu.jar tests/test.sh
 ```
 
 Het script bouwt de voorbeeldsite en een testsite, stopt bij elke waarschuwing van Hugo en controleert de HTML. Voor de validatie gebruikt het de [Nu HTML Checker](https://validator.github.io/validator/). Een geslaagde test bewijst geen WCAG-conformiteit. Loop de pagina's ook na met alleen het toetsenbord en met een schermlezer.
+
+GitHub Actions draait deze tests bij elke pull request en elke push naar `main`. Slagen ze op `main`, dan komt de voorbeeldsite op GitHub Pages. Zet daarvoor in de repository onder Settings > Pages de bron op "GitHub Actions".
 
 ## Licentie
 
