@@ -2,7 +2,7 @@
   min = '0.160.0'
 
 [params]
-  # Aantal berichten op de homepage.
+  # Number of posts on the home page.
   recentPosts = 5
-  # Inhoudsopgave bij elk bericht. Per bericht aan te passen met `toc` in de front matter.
+  # Table of contents on every post. Override per post with `toc` in the front matter.
   toc = false

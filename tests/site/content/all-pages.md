@@ -1,4 +1,4 @@
 ---
-title: Overzicht
+title: All pages
 layout: sitemap-page
 ---

@@ -1,14 +1,14 @@
 baseURL = 'https://example.org/'
-title = 'Voorbeeldblog'
-locale = 'nl-NL'
-defaultContentLanguage = 'nl'
+title = 'Example blog'
+locale = 'en-US'
+defaultContentLanguage = 'en'
 theme = 'apprehension'
 
 [taxonomies]
   tag = 'tags'
 
 [[menus.main]]
-  name = 'Berichten'
+  name = 'Posts'
   pageRef = '/posts'
   weight = 10
 
@@ -17,7 +17,11 @@ theme = 'apprehension'
   pageRef = '/tags'
   weight = 20
 
-# Hugo neemt deze instellingen niet over uit het theme.
+[[menus.footer]]
+  name = 'All pages'
+  pageRef = '/all-pages'
+
+# Hugo does not take these settings from the theme.
 [markup.goldmark.parser]
   wrapStandAloneImageWithinParagraph = false
 
@@ -25,8 +29,4 @@ theme = 'apprehension'
   taskList = false
 
 [markup.goldmark.extensions.footnote]
-  backlinkHTML = 'Terug naar de tekst'
-
-[[menus.footer]]
-  name = 'Paginaoverzicht'
-  pageRef = '/overzicht'
+  backlinkHTML = 'Back to text'

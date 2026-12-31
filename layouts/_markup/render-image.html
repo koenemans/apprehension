@@ -1,7 +1,7 @@
 {{- /*
-  Zonder CSS bepaalt `sizes` de breedte. De afbeelding wordt nooit breder dan
-  het venster min 6rem, de standaardmarges van body en figure. Geef daarom geen
-  width of height mee, want die gaan voor op `sizes`.
+  Without CSS, `sizes` sets the width. The image is never wider than the
+  viewport minus 6rem, the default margins of body and figure. Do not add width
+  or height attributes, because they take precedence over `sizes`.
 */ -}}
 {{- $u := urls.Parse .Destination -}}
 {{- $src := $u.String -}}

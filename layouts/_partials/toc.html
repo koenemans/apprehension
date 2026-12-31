@@ -6,7 +6,7 @@
 {{- end -}}
 
 {{- define "_partials/inline/toc-list.html" -}}
-  {{- /* Hugo vult ontbrekende niveaus aan met een lege kop. Sla die over, maar niet de koppen eronder. */ -}}
+  {{- /* Hugo fills missing levels with an empty heading. Skip it, but not the headings below it. */ -}}
   {{- $named := where . "ID" "ne" "" -}}
   {{- if $named -}}
     <ul>

@@ -1,6 +1,6 @@
 name = 'Apprehension'
 license = 'MIT'
-description = 'Een Hugo-theme voor een persoonlijke blog met alleen semantische, toegankelijke HTML.'
+description = 'A Hugo theme for a personal blog with nothing but semantic, accessible HTML.'
 tags = ['accessibility', 'blog', 'minimal', 'semantic', 'unstyled']
 features = ['no css', 'no javascript', 'wcag 2.2 aa']
 min_version = '0.160.0'

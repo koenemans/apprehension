@@ -1,19 +1,19 @@
 baseURL = 'https://example.org/blog/'
-title = 'Testsite'
+title = 'Test site'
 theme = 'apprehension'
-defaultContentLanguage = 'nl'
+defaultContentLanguage = 'en'
 copyright = '© 2026 Test'
 
-[languages.nl]
-  locale = 'nl-NL'
-  label = 'Nederlands'
-  weight = 1
 [languages.en]
-  title = 'Test site'
   locale = 'en-US'
   label = 'English'
+  weight = 1
+[languages.nl]
+  title = 'Testsite'
+  locale = 'nl-NL'
+  label = 'Nederlands'
   weight = 2
-  contentDir = 'content-en'
+  contentDir = 'content-nl'
 
 [pagination]
   pagerSize = 2
@@ -22,20 +22,20 @@ copyright = '© 2026 Test'
   recentPosts = 2
 
 [[menus.main]]
-  name = 'Berichten'
+  name = 'Posts'
   pageRef = '/posts'
   identifier = 'posts'
 [[menus.main]]
-  name = 'Lange titel'
-  pageRef = '/posts/lange-titel'
+  name = 'Long title'
+  pageRef = '/posts/long-title'
   parent = 'posts'
 [[menus.footer]]
-  name = 'Overzicht'
-  pageRef = '/overzicht'
+  name = 'All pages'
+  pageRef = '/all-pages'
 
 [markup.goldmark.parser]
   wrapStandAloneImageWithinParagraph = false
 [markup.goldmark.extensions]
   taskList = false
 [markup.goldmark.extensions.footnote]
-  backlinkHTML = 'Terug naar de tekst'
+  backlinkHTML = 'Back to text'

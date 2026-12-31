@@ -1,12 +1,12 @@
-{{- /* De paginatitel is de h1. Meld een tweede h1 en overgeslagen niveaus. */ -}}
+{{- /* The page title is the h1. Warn about a second h1 and about skipped levels. */ -}}
 {{- $previous := 1 -}}
 {{- if gt .Ordinal 0 -}}
   {{- $previous = .PageInner.Store.Get "apprehension-heading-level" | default 1 -}}
 {{- end -}}
 {{- if eq .Level 1 -}}
-  {{- warnf "Kop \"%s\" heeft niveau 1, maar de paginatitel is al de h1. Begin met niveau 2: %s" .PlainText .Position -}}
+  {{- warnf "Heading \"%s\" has level 1, but the page title is already the h1. Start at level 2: %s" .PlainText .Position -}}
 {{- else if gt .Level (add $previous 1) -}}
-  {{- warnf "Kop \"%s\" springt van niveau %d naar %d: %s" .PlainText $previous .Level .Position -}}
+  {{- warnf "Heading \"%s\" skips from level %d to %d: %s" .PlainText $previous .Level .Position -}}
 {{- end -}}
 {{- .PageInner.Store.Set "apprehension-heading-level" .Level -}}
 <h{{ .Level }} id="{{ .Anchor }}"

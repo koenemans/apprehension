@@ -1,4 +1,4 @@
-{{- /* De pager van een sectie of tag, en anders false. */ -}}
+{{- /* The pager of a section or term, or false for any other page. */ -}}
 {{- $pager := false -}}
 {{- if in (slice "section" "term") .Kind -}}
   {{- $pager = .Paginate .Pages -}}

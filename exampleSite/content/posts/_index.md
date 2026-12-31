@@ -1,4 +1,4 @@
 ---
-title: Berichten
-description: Alle berichten van de voorbeeldblog.
+title: Posts
+description: All posts on the example blog.
 ---

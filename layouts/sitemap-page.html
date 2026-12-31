@@ -17,7 +17,7 @@
   {{- range .pages }}
     <li>
       <a href="{{ .RelPermalink }}"{{ if eq . $current }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a>
-      {{- /* Berichten staan al onder hun sectie, dus niet nogmaals onder elke tag. */ -}}
+      {{- /* Posts are already listed under their section, so do not repeat them under each term. */ -}}
       {{- if and (in (slice "section" "taxonomy") .Kind) .Pages }}
         <ul>{{ partial "inline/tree.html" (dict "pages" .Pages "current" $current) }}</ul>
       {{- end }}

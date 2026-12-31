@@ -1,4 +1,4 @@
-{{- /* Publicatiedatum en, als die later valt, de datum van de laatste wijziging. */ -}}
+{{- /* The publication date and, if it is later, the date of the last change. */ -}}
 {{- if not .Date.IsZero -}}
   <p>{{ T "published_on" }} {{ partial "date.html" .Date }}</p>
   {{- if gt (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02") }}

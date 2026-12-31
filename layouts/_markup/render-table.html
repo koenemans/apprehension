@@ -1,4 +1,4 @@
-{{- /* Is de cel linksboven leeg, dan bevat de eerste kolom de rijkoppen. */ -}}
+{{- /* If the top left cell is empty, the first column holds the row headers. */ -}}
 {{- $rowHeaders := not (index .THead 0 0).Text -}}
 <table>
   <thead>

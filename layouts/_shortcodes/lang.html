@@ -1,6 +1,6 @@
 {{- with .Get 0 -}}
   <span lang="{{ . }}">{{ $.Inner | $.Page.RenderString }}</span>
 {{- else -}}
-  {{- errorf "De shortcode lang heeft een taalcode nodig, zoals {{< lang en >}}: %s" .Position -}}
+  {{- errorf "The lang shortcode needs a language code, such as {{< lang nl >}}: %s" .Position -}}
 {{- end -}}
 {{- /**/ -}}

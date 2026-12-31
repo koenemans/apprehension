@@ -1,22 +1,22 @@
 # Apprehension
 
-Een Hugo-theme voor een persoonlijke blog dat alleen semantische HTML levert. Er is geen CSS en geen JavaScript: de browser en de lezer bepalen hoe de pagina eruitziet. Het theme is gebouwd met WCAG 2.2 niveau AA als doel.
+A Hugo theme for a personal blog that produces nothing but semantic HTML. There is no CSS and no JavaScript: the browser and the reader decide what the page looks like. The theme is built with WCAG 2.2 level AA as its goal.
 
-Bekijk de [voorbeeldsite](https://koenemans.github.io/apprehension/).
+See the [example site](https://koenemans.github.io/apprehension/).
 
-Nodig: [Hugo](https://gohugo.io/installation/) 0.160 of nieuwer.
+Requires [Hugo](https://gohugo.io/installation/) 0.160 or later.
 
-## Installeren
+## Installation
 
 ```sh
 git submodule add https://github.com/koenemans/apprehension.git themes/apprehension
 ```
 
-Zet dit in je `hugo.toml`:
+Add this to your `hugo.toml`:
 
 ```toml
-locale = 'nl-NL'
-defaultContentLanguage = 'nl'
+locale = 'en-US'
+defaultContentLanguage = 'en'
 theme = 'apprehension'
 
 [markup.goldmark.parser]
@@ -26,58 +26,58 @@ wrapStandAloneImageWithinParagraph = false
 taskList = false
 
 [markup.goldmark.extensions.footnote]
-backlinkHTML = 'Terug naar de tekst'
+backlinkHTML = 'Back to text'
 ```
 
-Hugo neemt instellingen onder `markup` niet over uit een theme. Zonder dit blok krijgen losse afbeeldingen geen bijschrift, hebben selectievakjes in takenlijsten geen naam en is de teruglink bij een voetnoot alleen een pijltje.
+Hugo does not take settings under `markup` from a theme. Without this block, images on their own get no caption, checkboxes in task lists have no name and the link back from a footnote is only an arrow.
 
-De voorbeeldsite bekijk je vanuit de map van het theme, die `apprehension` moet heten:
+To view the example site, run this from the theme folder, which must be named `apprehension`:
 
 ```sh
 hugo server --source exampleSite --themesDir ../..
 ```
 
-## Instellingen
+## Settings
 
-| Instelling | Standaard | Betekenis |
+| Setting | Default | Meaning |
 | --- | --- | --- |
-| `params.recentPosts` | `5` | Aantal berichten op de homepage |
-| `params.toc` | `false` | Inhoudsopgave, ook per bericht in te stellen met `toc` |
-| `params.description` | geen | Beschrijving van de homepage |
-| `menus.main` | geen | Menu boven aan de pagina |
-| `menus.footer` | geen | Menu onder aan de pagina |
+| `params.recentPosts` | `5` | Number of posts on the home page |
+| `params.toc` | `false` | Table of contents, which you can also set per post with `toc` |
+| `params.description` | none | Description of the home page |
+| `menus.main` | none | Menu at the top of the page |
+| `menus.footer` | none | Menu at the bottom of the page |
 
-De teksten van het theme zijn er in het Nederlands en Engels. Een andere taal voeg je toe met een bestand in `i18n/`.
+The theme's own text is available in English and Dutch. Add a file to `i18n/` for another language.
 
-Een leesbaar overzicht van alle pagina's maak je met een pagina met `layout: sitemap-page`. Zet die in een menu, zodat elke pagina op meer dan één manier te vinden is.
+To list every page of the site, create a page with `layout: sitemap-page`. Put it in a menu, so that there is more than one way to find each page.
 
-## Toegankelijk schrijven
+## Accessible writing
 
-Het theme regelt de structuur, maar de inhoud bepaalt mede of een pagina aan WCAG voldoet.
+The theme takes care of the structure, but your content also determines whether a page meets WCAG.
 
-- Begin koppen in de tekst op niveau 2 en sla geen niveau over. Hugo geeft anders een waarschuwing.
-- Geef elke afbeelding een alternatieve tekst. Laat die leeg als de afbeelding alleen versiering is.
-- Gebruik linktekst die zegt waar de link naartoe gaat, geen kaal adres.
-- Markeer tekst in een andere taal: `{{< lang en >}}progressive enhancement{{< /lang >}}`.
-- Laat de cel linksboven in een tabel leeg als de eerste kolom rijkoppen bevat.
-- Geef elk bericht een `description`. Die staat ook in de berichtenlijst.
+- Start headings in the text at level 2 and do not skip a level. Hugo warns you if you do.
+- Give every image alternative text. Leave it empty if the image is only decoration.
+- Use link text that says where the link goes, not a bare address.
+- Mark text in another language: `{{< lang nl >}}gezelligheid{{< /lang >}}`.
+- Leave the top left cell of a table empty if the first column holds row headers.
+- Give every post a `description`. The list of posts shows it too.
 
-## Beperkingen
+## Limitations
 
-Zonder CSS breekt de browser lange regels code en lange webadressen niet af. Op een smal scherm moet de lezer dan opzij schuiven, wat kan botsen met WCAG 1.4.10 (Reflow). Houd zulke regels daarom kort.
+Without CSS, the browser does not wrap long lines of code or long web addresses. On a narrow screen the reader has to scroll sideways, which can conflict with WCAG 1.4.10 (Reflow). So keep such lines short.
 
-JPEG-, PNG- en WebP-afbeeldingen naast het bericht of in `assets/` passen zich aan het scherm aan. Dat geldt niet voor SVG, GIF, bestanden in `static/` en afbeeldingen van een andere site. Houd die zelf smal.
+JPEG, PNG and WebP images next to the post or in `assets/` adapt to the screen. SVG and GIF images, files in `static/` and images from another site do not. Keep those narrow yourself.
 
-## Testen
+## Testing
 
 ```sh
-VNU_JAR=/pad/naar/vnu.jar tests/test.sh
+VNU_JAR=/path/to/vnu.jar tests/test.sh
 ```
 
-Het script bouwt de voorbeeldsite en een testsite, stopt bij elke waarschuwing van Hugo en controleert de HTML. Voor de validatie gebruikt het de [Nu HTML Checker](https://validator.github.io/validator/). Een geslaagde test bewijst geen WCAG-conformiteit. Loop de pagina's ook na met alleen het toetsenbord en met een schermlezer.
+The script builds the example site and a test site, stops at any Hugo warning and checks the HTML. It validates with the [Nu HTML Checker](https://validator.github.io/validator/). A passing test does not prove WCAG conformance. Also go through the pages with only the keyboard and with a screen reader.
 
-GitHub Actions draait deze tests bij elke pull request en elke push naar `main`. Slagen ze op `main`, dan komt de voorbeeldsite op GitHub Pages. Zet daarvoor in de repository onder Settings > Pages de bron op "GitHub Actions".
+GitHub Actions runs these tests on every pull request and every push to `main`. If they pass on `main`, the example site is published to GitHub Pages. For this, set the source to "GitHub Actions" under Settings > Pages in the repository.
 
-## Licentie
+## License
 
 [MIT](LICENSE)

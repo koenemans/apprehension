@@ -1,6 +1,6 @@
 ---
-title: Voorbeeldblog
-description: Een voorbeeld van een blog met het theme Apprehension.
+title: Example blog
+description: An example of a blog that uses the Apprehension theme.
 ---
 
-Deze blog laat zien wat het theme Apprehension maakt: alleen semantische HTML, zonder CSS of JavaScript.
+This blog shows what the Apprehension theme produces: nothing but semantic HTML, without CSS or JavaScript.

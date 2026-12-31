@@ -1,4 +1,4 @@
-{{- /* Per taxonomie een benoemde lijst met termen. */ -}}
+{{- /* A labelled list of terms for each taxonomy. */ -}}
 {{- $page := . -}}
 {{- range $name, $_ := site.Taxonomies -}}
   {{- with $page.GetTerms $name -}}

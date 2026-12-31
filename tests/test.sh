@@ -1,6 +1,6 @@
 #!/bin/sh
-# Bouwt de voorbeeldsite en de testsite en controleert de HTML.
-# Nodig: Hugo, Python 3 en, voor de HTML-validatie, Java en VNU_JAR=/pad/naar/vnu.jar.
+# Builds the example site and the test site and checks the HTML.
+# Needs Hugo, Python 3 and, for HTML validation, Java and VNU_JAR=/path/to/vnu.jar.
 set -eu
 theme=$(cd "$(dirname "$0")/.." && pwd)
 out=$(mktemp -d)
@@ -14,12 +14,12 @@ for site in exampleSite tests/site; do
     --panicOnWarning --printI18nWarnings
 done
 
-python3 "$theme/tests/controle.py" "$out/exampleSite" "$out/tests/site"
+python3 "$theme/tests/check.py" "$out/exampleSite" "$out/tests/site"
 
 if [ -n "${VNU_JAR:-}" ]; then
   java -jar "$VNU_JAR" --skip-non-html "$out/exampleSite" "$out/tests/site"
-  echo "HTML-validatie geslaagd"
+  echo "HTML validation passed"
 else
-  echo "HTML-validatie overgeslagen: VNU_JAR is niet ingesteld"
+  echo "HTML validation skipped: VNU_JAR is not set"
 fi
 if [ -n "${KEEP:-}" ]; then cp -r "$out/exampleSite" "$out/tests" "$KEEP"; fi
