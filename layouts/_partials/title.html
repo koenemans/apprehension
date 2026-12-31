@@ -3,6 +3,8 @@
 {{- if eq .Kind "404" -}}
   {{- $title = T "not_found_title" -}}
 {{- else if eq .Kind "term" -}}
-  {{- $title = printf "%s: %s" (.Data.Singular | humanize) .Title -}}
+  {{- $title = printf "%s: %s" (partial "taxonomy-name.html" (dict "name" .Data.Singular "title" (.Data.Singular | humanize))) .Title -}}
+{{- else if eq .Kind "taxonomy" -}}
+  {{- $title = partial "taxonomy-name.html" (dict "name" .Data.Plural "title" .Title) -}}
 {{- end -}}
 {{- return $title -}}

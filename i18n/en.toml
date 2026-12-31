@@ -16,6 +16,12 @@ page_of = 'page {{ .Page }} of {{ .Total }}'
 not_found_title = 'Page not found'
 not_found_text = 'This page does not exist or has moved.'
 back_to_home = 'Go to the homepage'
+back_to_note = 'Back to note {{ .Note }} in the text'
+back_to_note_place = 'Back to note {{ .Note }} in the text, place {{ .Place }}'
+taxonomy_tag = 'Tag'
+taxonomy_tags = 'Tags'
+taxonomy_category = 'Category'
+taxonomy_categories = 'Categories'
 
 [posts_count]
 one = '1 post'

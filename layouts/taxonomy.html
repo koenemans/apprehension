@@ -1,6 +1,6 @@
 {{ define "main" }}
   <h1>{{ partial "title.html" . }}</h1>
-  {{ .Content }}
+  {{ partial "content.html" . }}
   {{ with .Data.Terms.Alphabetical }}
     <ul>
       {{ range . }}

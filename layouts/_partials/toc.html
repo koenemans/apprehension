@@ -1,6 +1,6 @@
 {{- if and (.Param "toc") .Fragments.Headings -}}
-  <nav aria-labelledby="page-toc">
-    <h2 id="page-toc">{{ T "table_of_contents" }}</h2>
+  <nav aria-labelledby="pageToc">
+    <h2 id="pageToc">{{ T "table_of_contents" }}</h2>
     {{ partial "inline/toc-list.html" .Fragments.Headings }}
   </nav>
 {{- end -}}

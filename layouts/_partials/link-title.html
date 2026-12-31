@@ -1,0 +1,6 @@
+{{- /* The title of a page as link text. */ -}}
+{{- $title := .LinkTitle -}}
+{{- if eq .Kind "taxonomy" -}}
+  {{- $title = partial "taxonomy-name.html" (dict "name" .Data.Plural "title" .LinkTitle) -}}
+{{- end -}}
+{{- return $title -}}
