@@ -1,10 +1,10 @@
 {{ define "main" }}
   <h1>{{ partial "title.html" . }}</h1>
-  {{ .Content }}
+  {{ partial "content.html" . }}
   {{ $posts := where site.RegularPages "Section" "in" site.MainSections }}
   {{ with $posts | first site.Params.recentPosts }}
-    <section aria-labelledby="recent-posts">
-      <h2 id="recent-posts">{{ T "recent_posts" }}</h2>
+    <section aria-labelledby="recentPosts">
+      <h2 id="recentPosts">{{ T "recent_posts" }}</h2>
       {{ partial "post-list.html" (dict "pages" . "level" 3) }}
       {{ if gt (len $posts) (len .) }}
         {{ range site.MainSections }}

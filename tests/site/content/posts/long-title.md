@@ -6,4 +6,6 @@ tags: [test, "C++ & co"]
 categories: [general]
 ---
 
-The word {{< lang nl >}}*gezelligheid*{{< /lang >}}, with a comma.
+The word {{< lang nl >}}*gezelligheid*{{< /lang >}}, with a note[^1] and a comma.
+
+[^1]: Note.

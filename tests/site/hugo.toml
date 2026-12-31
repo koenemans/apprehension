@@ -37,5 +37,3 @@ copyright = '© 2026 Test'
   wrapStandAloneImageWithinParagraph = false
 [markup.goldmark.extensions]
   taskList = false
-[markup.goldmark.extensions.footnote]
-  backlinkHTML = 'Back to text'

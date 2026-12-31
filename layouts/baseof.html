@@ -1,16 +1,17 @@
+{{- /* Heading ids are always lower case. The ids of the theme have a capital, so that they never clash. */ -}}
 <!DOCTYPE html>
 <html lang="{{ site.Language.Locale }}" dir="{{ or site.Language.Direction `ltr` }}">
 <head>
   {{ partial "head.html" . }}
 </head>
 <body>
-  <a href="#site-main">{{ T "skip_to_content" }}</a>
+  <a href="#siteMain">{{ T "skip_to_content" }}</a>
   <header>
     <p><a href="{{ site.Home.RelPermalink }}"{{ if .IsHome }} aria-current="page"{{ end }}>{{ site.Title }}</a></p>
     {{ partial "menu.html" (dict "page" . "menu" "main" "label" (T "menu_main")) }}
     {{ partial "translations.html" . }}
   </header>
-  <main id="site-main">
+  <main id="siteMain">
     {{ block "main" . }}{{ end }}
   </main>
   <footer>

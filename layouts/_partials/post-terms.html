@@ -4,7 +4,7 @@
   {{- with $page.GetTerms $name -}}
     {{- $terms := . -}}
     {{- with site.GetPage $name }}
-      <p>{{ .LinkTitle }}:</p>
+      <p>{{ partial "link-title.html" . }}:</p>
     {{- end }}
     <ul>
       {{- range $terms }}

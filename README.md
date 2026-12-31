@@ -24,12 +24,9 @@ wrapStandAloneImageWithinParagraph = false
 
 [markup.goldmark.extensions]
 taskList = false
-
-[markup.goldmark.extensions.footnote]
-backlinkHTML = 'Back to text'
 ```
 
-Hugo does not take settings under `markup` from a theme. Without this block, images on their own get no caption, checkboxes in task lists have no name and the link back from a footnote is only an arrow.
+Hugo does not take settings under `markup` from a theme. Without this block, images on their own get no caption and checkboxes in task lists have no name.
 
 To view the example site, run this from the theme folder, which must be named `apprehension`:
 
@@ -47,7 +44,7 @@ hugo server --source exampleSite --themesDir ../..
 | `menus.main` | none | Menu at the top of the page |
 | `menus.footer` | none | Menu at the bottom of the page |
 
-The theme's own text is available in English and Dutch. Add a file to `i18n/` for another language.
+The theme's own text is available in English and Dutch. Add a file to `i18n/` for another language. The names of the taxonomies `tags` and `categories` are translated too. For any other taxonomy, or for a name of your own, set the `title` in its `_index.md`.
 
 To list every page of the site, create a page with `layout: sitemap-page`. Put it in a menu, so that there is more than one way to find each page.
 

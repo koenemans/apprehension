@@ -38,6 +38,8 @@ Term
 
 - [ ] task
 
-## Second heading
+## Page toc[^1]
+
+## Site main
 
 [^1]: The note.

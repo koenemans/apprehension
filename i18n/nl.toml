@@ -16,6 +16,12 @@ page_of = 'pagina {{ .Page }} van {{ .Total }}'
 not_found_title = 'Pagina niet gevonden'
 not_found_text = 'Deze pagina bestaat niet of is verplaatst.'
 back_to_home = 'Naar de homepage'
+back_to_note = 'Terug naar noot {{ .Note }} in de tekst'
+back_to_note_place = 'Terug naar noot {{ .Note }} in de tekst, plek {{ .Place }}'
+taxonomy_tag = 'Tag'
+taxonomy_tags = 'Tags'
+taxonomy_category = 'Categorie'
+taxonomy_categories = 'Categorieën'
 
 [posts_count]
 one = '1 bericht'

@@ -4,6 +4,6 @@
   <article>
     <h{{ $level }}><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h{{ $level }}>
     {{ partial "post-meta.html" . }}
-    {{ with or .Description (.Summary | plainify | htmlUnescape) }}<p>{{ . }}</p>{{ end }}
+    {{ with or .Description (.Summary | replaceRE `<sup id="[^"]*fnref.*?</sup>` "" | plainify | htmlUnescape) }}<p>{{ . }}</p>{{ end }}
   </article>
 {{- end -}}

@@ -1,0 +1,7 @@
+# Hugo does not take these settings from the theme.
+[goldmark.parser]
+  wrapStandAloneImageWithinParagraph = false
+
+[goldmark.extensions]
+  taskList = false
+

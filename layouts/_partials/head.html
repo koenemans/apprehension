@@ -11,6 +11,7 @@
 {{- end -}}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>{{ $title }}</title>
 {{ with or .Description (and .IsHome site.Params.description) }}<meta name="description" content="{{ . }}">{{ end }}
 {{ if ne .Kind "404" }}<link rel="canonical" href="{{ $url }}">{{ end }}

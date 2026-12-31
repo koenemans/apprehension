@@ -1,0 +1,9 @@
+{{- /*
+  The translated name of a taxonomy, or the title if the site sets its own.
+  Expects: name (as in the site configuration) and title.
+*/ -}}
+{{- $title := .title -}}
+{{- if and (in (slice "tag" "tags" "category" "categories") .name) (in (slice "" .name) (lower .title)) -}}
+  {{- $title = T (printf "taxonomy_%s" .name) -}}
+{{- end -}}
+{{- return $title -}}

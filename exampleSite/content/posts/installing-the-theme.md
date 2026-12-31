@@ -22,7 +22,7 @@ Check which version of Hugo you have:
 hugo version
 ```
 
-On Windows, use PowerShell or Git Bash instead of the Command Prompt.
+On Windows, use Git Bash for the commands in this post.
 
 ## Step 1: create a site
 
@@ -39,8 +39,9 @@ If you already have a site, go to its folder and start at step 2.
 Add the theme as a Git submodule. This keeps it separate from your own files and lets you update it later.
 
 ```sh
-git submodule add \
-  https://github.com/koenemans/apprehension.git \
+site=https://github.com
+repo=$site/koenemans/apprehension.git
+git submodule add $repo \
   themes/apprehension
 ```
 
@@ -60,24 +61,18 @@ The value of `theme` is the name of the folder in `themes`. The `locale` tells a
 
 ## Step 4: copy the Markdown settings
 
-Hugo does not take the settings under `markup` from a theme. So add them to the end of your own `hugo.toml`.
+Hugo does not take the settings for Markdown from a theme. So copy them from the example site to your own site.
 
-```toml
-[markup.goldmark.parser]
-wrapStandAloneImageWithinParagraph = false
-
-[markup.goldmark.extensions]
-taskList = false
-
-[markup.goldmark.extensions.footnote]
-backlinkHTML = 'Back to text'
+```sh
+cd themes/apprehension
+cp -r exampleSite/config ../..
+cd ../..
 ```
 
-These settings do three things:
+You now have the file `config/_default/markup.toml`. Hugo reads it together with your `hugo.toml`. The settings do two things:
 
 - An image on its own with a title gets a valid caption.
 - Task lists are off, because their checkboxes have no name for a screen reader.
-- The link back from a footnote gets readable text instead of an arrow.
 
 ## Step 5: add a menu
 

@@ -1,0 +1,15 @@
+{{- /*
+  The content of a page. Goldmark gives every link back from a footnote the same
+  text, so give each one the number of the note and, if needed, of the reference.
+*/ -}}
+{{- $content := .Content -}}
+{{- $links := findRESubmatch `(<a href="#[^"]*?fnref(\d*):(\d+)"[^>]*role="doc-backlink"[^>]*>).*?</a>` $content -}}
+{{- range $links -}}
+  {{- $note := index . 3 -}}
+  {{- $text := T "back_to_note" (dict "Note" $note) -}}
+  {{- with index . 2 -}}
+    {{- $text = T "back_to_note_place" (dict "Note" $note "Place" (add (int .) 1)) -}}
+  {{- end -}}
+  {{- $content = replace $content (index . 0) (printf "%s%s</a>" (index . 1) $text) -}}
+{{- end -}}
+{{- $content | safeHTML -}}

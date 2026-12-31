@@ -20,13 +20,3 @@ theme = 'apprehension'
 [[menus.footer]]
   name = 'All pages'
   pageRef = '/all-pages'
-
-# Hugo does not take these settings from the theme.
-[markup.goldmark.parser]
-  wrapStandAloneImageWithinParagraph = false
-
-[markup.goldmark.extensions]
-  taskList = false
-
-[markup.goldmark.extensions.footnote]
-  backlinkHTML = 'Back to text'
