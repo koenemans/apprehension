@@ -1,6 +1,8 @@
 # Apprehension
 
-A Hugo theme for a personal blog that produces nothing but semantic HTML. There is no CSS and no JavaScript: the browser and the reader decide what the page looks like. The theme is built with WCAG 2.2 level AA as its goal.
+Apprehension is meant to be a base: a stable and correct starting point for making your own Hugo theme, with your own styling.
+
+It produces nothing but semantic HTML for a personal blog. There is no CSS and no JavaScript, so until you add your own, the browser and the reader decide what the page looks like. The theme is built with WCAG 2.2 level AA as its goal.
 
 See the [example site](https://koenemans.github.io/apprehension/).
 
@@ -33,6 +35,24 @@ To view the example site, run this from the theme folder, which must be named `a
 ```sh
 hugo server --source exampleSite --themesDir ../..
 ```
+
+## Your own styling
+
+To add CSS, create `layouts/_partials/head-extra.html` in your site or in your own theme. The theme includes this empty file at the end of `<head>`, so you do not have to copy any of its templates. For example, with a stylesheet in `assets/css/main.css`:
+
+```go-html-template
+{{ with resources.Get "css/main.css" }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}">
+{{ end }}
+```
+
+To make a theme of your own on top of Apprehension, put these files in `themes/mytheme` and list your theme first:
+
+```toml
+theme = ['mytheme', 'apprehension']
+```
+
+Check the result against WCAG again, because styling can affect contrast, visible focus and reflow.
 
 ## Settings
 
