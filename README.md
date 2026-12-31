@@ -1,6 +1,8 @@
 # Apprehension
 
-A Hugo theme for a personal blog that produces nothing but semantic HTML. There is no CSS and no JavaScript: the browser and the reader decide what the page looks like. The theme is built with WCAG 2.2 level AA as its goal.
+Apprehension is meant to be a base: a stable and correct starting point for making your own Hugo theme, with your own styling.
+
+It produces nothing but semantic HTML for a personal blog. There is no CSS and no JavaScript, so until you add your own, the browser and the reader decide what the page looks like. The theme is built with WCAG 2.2 level AA as its goal.
 
 See the [example site](https://koenemans.github.io/apprehension/).
 
