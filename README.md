@@ -36,6 +36,24 @@ To view the example site, run this from the theme folder, which must be named `a
 hugo server --source exampleSite --themesDir ../..
 ```
 
+## Your own styling
+
+To add CSS, create `layouts/_partials/head-extra.html` in your site or in your own theme. The theme includes this empty file at the end of `<head>`, so you do not have to copy any of its templates. For example, with a stylesheet in `assets/css/main.css`:
+
+```go-html-template
+{{ with resources.Get "css/main.css" }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}">
+{{ end }}
+```
+
+To make a theme of your own on top of Apprehension, put these files in `themes/mytheme` and list your theme first:
+
+```toml
+theme = ['mytheme', 'apprehension']
+```
+
+Check the result against WCAG again, because styling can affect contrast, visible focus and reflow.
+
 ## Settings
 
 | Setting | Default | Meaning |
