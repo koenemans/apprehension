@@ -1,6 +1,13 @@
 name = 'Apprehension'
 license = 'MIT'
+licenselink = 'https://github.com/koenemans/apprehension/blob/main/LICENSE'
 description = 'A Hugo theme for a personal blog with nothing but semantic, accessible HTML.'
-tags = ['accessibility', 'blog', 'minimal', 'semantic', 'unstyled']
-features = ['no css', 'no javascript', 'wcag 2.2 aa']
+homepage = 'https://github.com/koenemans/apprehension'
+demosite = 'https://koenemans.github.io/apprehension/'
+tags = ['accessibility', 'blog', 'minimal', 'personal', 'semantic', 'unstyled']
+features = ['no css', 'no javascript', 'wcag 2.2 aa as goal']
 min_version = '0.160.0'
+
+[author]
+  name = 'Koenraad'
+  homepage = 'https://koenra.ad'
